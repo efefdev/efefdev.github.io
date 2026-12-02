@@ -1,9 +1,9 @@
 // efef.dev — ilk giriş: ef² → efefdev animasyonu (hızlandırılmış) tam ekranda oynar, sonra yazı
-// portrenin arkasındaki büyük yazının yerine iner. Her yüklemede (bir bölüme bağlantıyla gelinmediyse; head'deki
+// ekranın ortasındaki büyük yazının yerine iner. Her yüklemede (bir bölüme bağlantıyla gelinmediyse; head'deki
 // satır html'e "giris" sınıfını koyar, sayfa en üstten açılır); tıklama, tuş ya da kaydırma atlatır.
 (() => {
   const html = document.documentElement;
-  const hedef = document.querySelector(".word-svg"), kafa = document.querySelector(".ph-top");
+  const hedef = document.querySelector(".word-svg");
   if (!html.classList.contains("giris") || !hedef || !window.ef2Animasyon) { html.classList.remove("giris"); return; }
 
   const kutu = document.createElement("div");
@@ -13,9 +13,6 @@
   ortu.className = "ortu";
   sahne.style.cssText = "position:absolute;inset:0";
   kutu.append(ortu, sahne);
-  // başın saydam kopyası: yazı inerken başın arkasından geçsin (sayfadakiyle aynı yer, aynı görüntü)
-  const bas = kafa && new Image();
-  if (bas) { bas.src = kafa.currentSrc || kafa.src; bas.alt = ""; bas.style.opacity = 0; kutu.append(bas); }
   document.body.append(kutu);
   html.classList.replace("giris", "giris-oynuyor");
   const a = ef2Animasyon(sahne, { tema: "koyu", ana: [232, 232, 232], oran: innerWidth > innerHeight ? 0.42 : 0.72 });
@@ -44,10 +41,6 @@
     const ax = W / 2 + (nx - W / 2) * p, ay = H / 2 + (ny - H / 2) * p;
     a.svg.style.transform = `translate(${ax - sc * W / 2}px,${ay - sc * H / 2}px) scale(${sc})`;
     ortu.style.opacity = 1 - p;
-    if (bas) {
-      const k = kafa.getBoundingClientRect();
-      Object.assign(bas.style, { left: k.left + "px", top: k.top + "px", width: k.width + "px", height: k.height + "px", opacity: p });
-    }
   }
   function bitir() {
     olaylar.forEach((e) => removeEventListener(e, atlat));

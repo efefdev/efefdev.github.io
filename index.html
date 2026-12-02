@@ -21,8 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="/img/v4/portre-1200.webp" imagesrcset="/img/v4/portre-1200.webp 1200w, /img/v4/portre.webp 2000w" imagesizes="(min-aspect-ratio: 1/1) 100vh, (max-aspect-ratio: 4/5) 155vw, 100vw" fetchpriority="high" />
-  <link rel="stylesheet" href="/site.css?v=9afd2321" />
+  <link rel="stylesheet" href="/site.css?v=0f736bcb" />
   <link rel="stylesheet" href="/ef-yazi.css?v=2" />
   <script>if(!location.hash&&!matchMedia("(prefers-reduced-motion: reduce)").matches){history.scrollRestoration="manual";document.documentElement.classList.add("giris");setTimeout(function(){document.documentElement.classList.remove("giris")},4000)}</script>
 </head>
@@ -37,14 +36,13 @@
       <li><a href="#isler">işler</a></li>
       <li><a href="#hakkimda">hakkımda</a></li>
       <li><a href="#iletisim">iletişim</a></li>
+      <li><button class="insa-dugme" type="button">nasıl yapıldı?</button></li>
     </ul>
   </nav>
 
   <header class="hero" id="top">
     <div class="stage">
-      <img class="ph" src="/img/v4/portre-1200.webp" srcset="/img/v4/portre-1200.webp 1200w, /img/v4/portre.webp 2000w" sizes="(min-aspect-ratio: 1/1) 100vh, (max-aspect-ratio: 4/5) 155vw, 100vw" width="2000" height="2000" alt="Efe Altıntaş, siyah zemin önünde siyah-beyaz portre" fetchpriority="high" />
       <h1 class="word"><span class="gizli">efefdev</span><svg class="word-svg" viewBox="17 32 634 127" aria-hidden="true"><defs><clipPath id="word-v"><rect x="523" y="57.5" width="160" height="101"/></clipPath><clipPath id="word-e"><circle cx="504.5" cy="108" r="50.5"/></clipPath></defs><g fill="none" stroke="currentColor" stroke-width="19"><path d="M27 108H164"/><path d="M108.5 108A41 41 0 1 0 98 137"/><path d="M140 158V66A24 24 0 0 1 176 45"/><path d="M188 108H325"/><path d="M269.5 108A41 41 0 1 0 259 137"/><path d="M301 158V66A24 24 0 0 1 337 45"/><path d="M430.5 108A41 41 0 1 0 348.5 108A41 41 0 1 0 430.5 108"/><path d="M430.5 32.5V158"/><path d="M464 108H555" clip-path="url(#word-e)"/><path d="M545.5 108A41 41 0 1 0 535 137"/><path d="M559 40L603 176L647 40" stroke-miterlimit="10" clip-path="url(#word-v)"/></g></svg></h1>
-      <img class="ph ph-top" src="/img/v4/portre-on-1200.webp?v=7" srcset="/img/v4/portre-on-1200.webp?v=7 1200w, /img/v4/portre-on.webp?v=7 2000w" sizes="(min-aspect-ratio: 1/1) 100vh, (max-aspect-ratio: 4/5) 155vw, 100vw" width="2000" height="2000" alt="" aria-hidden="true" />
     </div>
     <p class="hero-sub">web site, sosyal medya,<br />fotoğraf &amp; video.</p>
     <a class="hero-url" href="#iletisim">efef.dev</a>
@@ -125,10 +123,18 @@
 
     <section class="sec about" id="hakkimda">
       <h2 class="sec-title">hakkımda.</h2>
-      <div class="about-text rv">
+      <div class="about-body rv">
+      <div class="about-kedi">
+        <img class="foto" src="/img/hakkimda/kedi.webp" width="480" height="480" alt="Başında altın taç, boynunda yeşil-siyah çizgili atkı olan yavru kedi" loading="lazy" decoding="async" />
+        <img class="gri" src="/img/hakkimda/kedi.webp" width="480" height="480" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+        <video muted playsinline preload="none" poster="/img/hakkimda/kedi.webp" aria-hidden="true"><source src="/img/hakkimda/kedi.mp4" type="video/mp4" /></video>
+        <span class="tac" aria-hidden="true"><img src="/img/hakkimda/tac.webp" width="300" height="180" alt="" loading="lazy" decoding="async" /><i style="left:37%;top:13%"></i><i style="left:34%;top:46%"></i><i style="left:58%;top:55%"></i></span>
+      </div>
+      <div class="about-text">
         <p>Ben Efe. Samsun'da Ondokuz Mayıs Üniversitesi'nde okuyorum.</p>
         <p>Web siteleri yapıyor, sosyal medya hesaplarını yönetiyor, fotoğraf ve video çekip kurguluyorum. Topluluklar ve taraftar grupları için logo, roll-up ve stant tasarımları da yaptım.</p>
         <p class="tools" lang="en">Premiere Pro · DaVinci Resolve · Photoshop · Affinity</p>
+      </div>
       </div>
     </section>
 
@@ -145,6 +151,7 @@
 
   <footer class="foot">
     <span>© 2026 efef.dev</span>
+    <button class="insa-dugme" type="button">bu site nasıl yapıldı? izle ↗</button>
     <span>eski sürümler: <a href="/v3/">vhs</a> · <a href="/v2/">indigo</a></span>
   </footer>
 
@@ -157,10 +164,11 @@
     <span class="lb-n" aria-live="polite"></span>
   </dialog>
   <script src="/ef2-animasyon.js?v=1624373b"></script>
-  <script src="/giris.js?v=7cd7f000"></script>
+  <script src="/giris.js?v=60a7fbf6"></script>
   <script src="/ef-cizgi.js?v=f30a2086"></script>
-  <script src="/isik.js?v=910447bd"></script>
+  <script src="/kedi.js?v=709b0d48" defer></script>
   <script src="/ekler.js?v=04ad15f0"></script>
+  <script src="/insa.js?v=4188a875"></script>
   <script src="/site.js?v=0954f9c0"></script>
 </body>
 </html>
