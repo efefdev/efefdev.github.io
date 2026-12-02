@@ -116,6 +116,9 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
 .about-kedi.gri-ol::after { --dalga: 160%; opacity: 1; transition: --dalga 1.6s cubic-bezier(.55, .05, .3, 1), opacity 0.3s ease 1.4s; }
 .about-kedi.gri-ol.bitti::after { opacity: 0; }
 .about-kedi.renklen .gri { opacity: 0; transition: opacity 0.45s ease; }
+/* atkı gri dalgadan etkilenmez: fotoğraf siyah beyaza dönerken yeşili kalır */
+.about-kedi .atki { opacity: 0; }
+.about-kedi.durgun .atki { opacity: 1; }
 /* taç: renkli katman gri fotoğrafın üstünde. Metalin üstünden ara ara ışık süzülür, taşlarda yıldız parlar, altın hafifçe ışır */
 .about-kedi .tac { position: absolute; left: 38.43%; top: 11.574%; width: 27.78%; aspect-ratio: 300 / 180; opacity: 0; transition: opacity 0.3s ease; }
 .about-kedi.parla .tac { opacity: 1; }
@@ -136,7 +139,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
 @keyframes tac-suzul { 0%, 30% { background-position: 130% 0; } 62%, 100% { background-position: -30% 0; } }
 @keyframes tac-isi { 0%, 100% { filter: saturate(1.05) brightness(1); } 50% { filter: saturate(1.15) brightness(1.12); } }
 @keyframes tac-yildiz { 0%, 44% { scale: 0; opacity: 0; rotate: 0deg; } 50% { scale: 1; opacity: 1; } 60%, 100% { scale: 0; opacity: 0; rotate: 45deg; } }
-@media (prefers-reduced-motion: reduce) { .about-kedi video { display: none; } .about-kedi .gri { opacity: 1; -webkit-mask: none; mask: none; } .about-kedi .tac { opacity: 1; } .about-kedi * { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .about-kedi video { display: none; } .about-kedi .atki { opacity: 1; } .about-kedi .gri { opacity: 1; -webkit-mask: none; mask: none; } .about-kedi .tac { opacity: 1; } .about-kedi * { animation: none !important; } }
 @media (max-width: 640px) { .about-body { flex-direction: column; align-items: flex-start; } }
 .about-text { display: grid; gap: 1em; max-width: 60ch; font-size: clamp(1.15rem, 1.9vw, 1.6rem); line-height: 1.45; }
 .about-text .tools { font-size: 0.6em; color: var(--muted); margin-top: 0.6em; }
