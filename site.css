@@ -267,3 +267,7 @@ html.giris-oynuyor .word { visibility: hidden; }
 .insa-hud button { font: inherit; color: #fff; background: #222; border: 1px solid #333; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
 .insa-hud.kapan { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .insa-dugme { display: none; } }
+
+.foot .imza { display: inline-flex; align-items: center; gap: 10px; }
+.foot .imza img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; filter: grayscale(1); transition: filter .3s, transform .3s; }
+.foot .imza:hover img { filter: none; transform: rotate(-8deg) scale(1.08); }

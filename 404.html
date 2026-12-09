@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#000000" />
   <link rel="icon" href="/img/logo/ef-32.png?v=1" sizes="32x32" />
   <link rel="icon" href="/img/logo/ef.svg?v=1" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/img/logo/ef2-180.png?v=1" />
+  <link rel="apple-touch-icon" href="/img/logo/kedi-180.png?v=1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet" />
@@ -37,6 +37,15 @@
     .actions a { border-bottom: 1px solid transparent; transition: border-color .2s; }
     .actions a:hover { border-color: currentColor; }
     .actions a:first-child { color: var(--accent); }
+    main { position: relative; }
+    .kedi { position: absolute; right: var(--pad); bottom: 48px; width: clamp(180px, 30vw, 420px); height: auto; pointer-events: none;
+      animation: kedi-gel 2.4s cubic-bezier(.25, .7, .3, 1) .3s both; }
+    .kedi-not { position: absolute; right: var(--pad); bottom: 22px; width: clamp(180px, 30vw, 420px); text-align: center; color: var(--muted); font-size: .85rem;
+      animation: kedi-yazi .6s ease 2.6s both; }
+    @keyframes kedi-gel { from { transform: translateX(-60vw); opacity: 0; } 15% { opacity: 1; } to { transform: none; opacity: 1; } }
+    @keyframes kedi-yazi { from { opacity: 0; transform: translateY(6px); } }
+    @media (max-width: 760px) { .kedi, .kedi-not { position: static; display: block; margin: 36px 0 0 auto; width: min(260px, 70vw); } .kedi-not { margin-top: 6px; } }
+    @media (prefers-reduced-motion: reduce) { .kedi, .kedi-not { animation: none; } }
   </style>
 </head>
 <body>
@@ -51,6 +60,8 @@
       <a href="/#isler">işler</a>
       <a href="/#iletisim">iletişim</a>
     </div>
+    <img class="kedi" src="/img/hakkimda/kedi-404.webp" width="640" height="369" alt="Başında taç, boynunda atkıyla etrafına bakınan yavru kedi" />
+    <p class="kedi-not">kedi de aradı, bulamadı.</p>
   </main>
 
   <script>
