@@ -13,76 +13,83 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#e3e5e8" />
   <link rel="canonical" href="https://efef.dev/projeler/nobetci/" />
   <link rel="icon" href="/img/logo/ef-32.png?v=1" sizes="32x32" />
   <link rel="icon" href="/img/logo/ef.svg?v=1" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/img/logo/kedi-180.png?v=1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/site.css?v=de482754" />
-  <link rel="stylesheet" href="/ef-yazi.css?v=2" />
+  <link rel="preload" href="/font/web/efcizgi-medium.woff2" as="font" type="font/woff2" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/home/style.css?v=5df48d2a" />
+  <link rel="stylesheet" href="/home/page.css?v=ba17bfcf" />
+  <script type="module" src="/home/page.js?v=052c6053"></script>
 </head>
-<body class="case-page">
+<body>
   <a class="skip" href="#icerik">İçeriğe geç</a>
+  <canvas id="glass" aria-hidden="true"></canvas>
 
+  <a class="logo" href="/" aria-label="efefdev, ana sayfa"><svg class="mark" viewBox="16 20 214 140" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="19"><path d="M108.5 108A41 41 0 1 0 98 137"/><path d="M27 108H164"/><path d="M140 158V66A24 24 0 0 1 176 45"/></g><path transform="translate(190 24) scale(1.25)" d="M3 13A11 11 0 1 1 21 21L3 41H27" fill="none" stroke="currentColor" stroke-width="8"/></svg></a>
   <nav class="nav" aria-label="Bölümler">
-    <a class="nav-logo" href="/" aria-label="efefdev"><svg class="mark" viewBox="16 20 214 140" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="19"><path d="M108.5 108A41 41 0 1 0 98 137"/><path d="M27 108H164"/><path d="M140 158V66A24 24 0 0 1 176 45"/></g><path transform="translate(190 24) scale(1.25)" d="M3 13A11 11 0 1 1 21 21L3 41H27" fill="none" stroke="#a78bfa" stroke-width="8"/></svg><svg class="yazi" viewBox="17 32 634 127" aria-hidden="true"><defs><clipPath id="yazi-v"><rect x="523" y="57.5" width="160" height="101"/></clipPath><clipPath id="yazi-e"><circle cx="504.5" cy="108" r="50.5"/></clipPath></defs><g fill="none" stroke="currentColor" stroke-width="19"><path d="M27 108H164"/><path d="M108.5 108A41 41 0 1 0 98 137"/><path d="M140 158V66A24 24 0 0 1 176 45"/><path d="M188 108H325"/><path d="M269.5 108A41 41 0 1 0 259 137"/><path d="M301 158V66A24 24 0 0 1 337 45"/><path d="M430.5 108A41 41 0 1 0 348.5 108A41 41 0 1 0 430.5 108"/><path d="M430.5 32.5V158"/><path d="M464 108H555" clip-path="url(#yazi-e)"/><path d="M545.5 108A41 41 0 1 0 535 137"/><path d="M559 40L603 176L647 40" stroke-miterlimit="10" clip-path="url(#yazi-v)"/></g></svg></a>
-    <span class="nav-note" id="note" hidden></span>
     <ul>
       <li><a href="/#hizmetler">hizmetler</a></li>
-      <li><a href="/#isler">işler</a></li>
+      <li><a href="/#isler" aria-current="true">işler</a></li>
       <li><a href="/#hakkimda">hakkımda</a></li>
       <li><a href="/#iletisim">iletişim</a></li>
     </ul>
   </nav>
 
-  <header class="case-hero">
-    <a class="back" href="/#isler">← işler</a>
-    <p class="eyebrow">nasıl yaptım · güvenlik · 2026</p>
-    <h1>Nöbetçi.</h1>
-    <p class="hook">Banı asla yapay zekâ tetiklemez.</p>
-    <div class="case-meta"><a href="https://nobetci.efef.dev" target="_blank" rel="noopener noreferrer">nobetci.efef.dev</a>
+  <header class="hero">
+    <h1 class="word">nöbetçi</h1>
+    <div class="opening">
+      <div>
+        <p class="eyebrow">nasıl yaptım · güvenlik · 2026</p>
+        <p class="hook">Banı asla yapay zekâ tetiklemez.</p>
+      </div>
+      <div class="meta">
+        <a href="https://nobetci.efef.dev" target="_blank" rel="noopener noreferrer">nobetci.efef.dev</a>
         <a href="https://github.com/efefdev/nobetci" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <span>Lisans: MIT</span></div>
+        <span>Lisans: MIT</span>
+      </div>
+    </div>
   </header>
 
   <main id="icerik">
-    <section class="sec case-sec">
-      <h2 class="case-h">problem.</h2>
-      <div class="case-body prose">
+    <section class="part">
+      <h2>problem.</h2>
+      <div class="text">
         <p>İnternete açık her sunucu sürekli taranıyor: <code>/.env</code>, <code>/.git/config</code>, SQL injection, webshell aramaları. fail2ban SSH tarafında iyi iş çıkarıyor; ama web saldırılarını yakalamak ve <strong>"son bir saatte ne oldu?"</strong> sorusuna cevap vermek için başka bir şeye ihtiyaç var.</p>
         <p>Yapay zekâ bu işe cazip görünüyor; ama loglarda bir tuzak var:</p>
         <p class="quote">Loglar saldırganın yazdığı metindir. Yapay zekâya ban yetkisi vermek, o yetkiyi saldırgana vermek demektir.</p>
       </div>
     </section>
 
-    <section class="sec case-sec">
-      <h2 class="case-h">nasıl çalışıyor.</h2>
-      <div class="case-body prose">
+    <section class="part">
+      <h2>nasıl çalışıyor.</h2>
+      <div class="text">
         <p>Nöbetçi üç dakikada bir nginx, SSH ve güvenlik duvarı loglarını okuyor. <strong>Kural motoru</strong> SSH kaba kuvvet denemelerini, SQL injection'ı, webshell aramalarını, dizin geçişini, saldırı araçlarını ve tuzak URL'lere gelen istekleri yakalıyor; IP'yi nginx'te, istenirse Cloudflare'in kenarında da banlıyor.</p>
         <p><strong>Yapay zekâ katmanı</strong> aynı loglara kuralların kaçırdıkları için bakıyor ve bota yazılan düz sorulara sunucunun salt okunur bir anlık görüntüsünden cevap veriyor. Uyarılar Telegram'a geliyor; banlar butonla onaylanıyor ya da geri alınıyor.</p>
       </div>
     </section>
 
-    <section class="sec case-sec">
-      <h2 class="case-h">kararlar.</h2>
-      <div class="case-body">
-        <div class="decisions">
-          <div class="decision rv"><span class="n">01</span><h3>Kurallar karar verir, yapay zekâ yorumlar</h3><p>Her tespit kaynak IP'sini biliyor; banlar hiçbir zaman yapay zekâya bağlı değil. Model ne yazarsa yazsın kimseyi banlayamıyor.</p></div>
-          <div class="decision rv"><span class="n">02</span><h3>Loglar çitlenir ve maskelenir</h3><p>Loglar "güvenilmeyen veri" olarak işaretlenip çitleniyor. IP, e-posta, parola ve token'lar dışarı gönderilmeden maskeleniyor; yerel Ollama seçilirse hiçbir şey sunucudan çıkmıyor.</p></div>
-          <div class="decision rv"><span class="n">03</span><h3>Butonlar komut taşımaz</h3><p>Telegram butonları yalnızca sabit bir eylem taşıyor (bir IP'yi belli bir süre banla). Hiçbir buton kabuk komutu çalıştıramıyor; bot yalnızca sahibinin sohbetine cevap veriyor.</p></div>
-          <div class="decision rv"><span class="n">04</span><h3>Tuzak URL'ler</h3><p>Gerçek bir ziyaretçinin asla istemeyeceği yollar (<code>/.env</code>, <code>/.git/config</code>…) anında ban. Düşük güvenli tespitler ise <em>Onayla / Reddet</em> butonlarıyla geliyor.</p></div>
-          <div class="decision rv"><span class="n">05</span><h3>Güvenli güncelleme</h3><p><code>/update</code> yalnızca etiketli sürümler arasında geçiyor, önce değişiklikleri gösteriyor, onay istiyor ve geri alınabiliyor. <code>main</code> dalı hiçbir zaman doğrudan kurulmuyor.</p></div>
-          <div class="decision rv"><span class="n">06</span><h3>Kesintiye dayanıklı</h3><p>Telegram, yapay zekâ ve Cloudflare çağrıları <a class="more" href="https://github.com/dagdelenemre/nopanic" target="_blank" rel="noopener noreferrer">nopanic</a> üzerinden: geri çekilmeli yeniden deneme, <code>Retry-After</code>'a uyma ve devre kesici. Tek bağımlılık, hash ile sabitlenmiş.</p></div>
-        </div>
+    <section class="part">
+      <h2>kararlar.</h2>
+      <div>
+        <ol class="points">
+          <li><h3>Kurallar karar verir, yapay zekâ yorumlar</h3><p>Her tespit kaynak IP'sini biliyor; banlar hiçbir zaman yapay zekâya bağlı değil. Model ne yazarsa yazsın kimseyi banlayamıyor.</p></li>
+          <li><h3>Loglar çitlenir ve maskelenir</h3><p>Loglar "güvenilmeyen veri" olarak işaretlenip çitleniyor. IP, e-posta, parola ve token'lar dışarı gönderilmeden maskeleniyor; yerel Ollama seçilirse hiçbir şey sunucudan çıkmıyor.</p></li>
+          <li><h3>Butonlar komut taşımaz</h3><p>Telegram butonları yalnızca sabit bir eylem taşıyor (bir IP'yi belli bir süre banla). Hiçbir buton kabuk komutu çalıştıramıyor; bot yalnızca sahibinin sohbetine cevap veriyor.</p></li>
+          <li><h3>Tuzak URL'ler</h3><p>Gerçek bir ziyaretçinin asla istemeyeceği yollar (<code>/.env</code>, <code>/.git/config</code>…) anında ban. Düşük güvenli tespitler ise <em>Onayla / Reddet</em> butonlarıyla geliyor.</p></li>
+          <li><h3>Güvenli güncelleme</h3><p><code>/update</code> yalnızca etiketli sürümler arasında geçiyor, önce değişiklikleri gösteriyor, onay istiyor ve geri alınabiliyor. <code>main</code> dalı hiçbir zaman doğrudan kurulmuyor.</p></li>
+          <li><h3>Kesintiye dayanıklı</h3><p>Telegram, yapay zekâ ve Cloudflare çağrıları <a href="https://github.com/dagdelenemre/nopanic" target="_blank" rel="noopener noreferrer">nopanic</a> üzerinden: geri çekilmeli yeniden deneme, <code>Retry-After</code>'a uyma ve devre kesici. Tek bağımlılık, hash ile sabitlenmiş.</p></li>
+        </ol>
       </div>
     </section>
 
-    <section class="sec case-sec">
-      <h2 class="case-h">telegram.</h2>
-      <div class="case-body">
+    <section class="part">
+      <h2>telegram.</h2>
+      <div>
         <table class="spec">
           <tr><th><code>/status</code></th><td>Disk, bellek, yük, servisler ve nginx ban dosyasının dahil edilip edilmediği</td></tr>
           <tr><th><code>/banlist</code></th><td>Aktif banlar, kalan süre ve IP başına <em>Kaldır</em> butonu</td></tr>
@@ -93,16 +100,16 @@
       </div>
     </section>
 
-    <section class="sec case-sec">
-      <h2 class="case-h">1.x → 2.0.</h2>
-      <div class="case-body prose">
-        <p>Nöbetçi'nin ilk sürümü <code>soc-ai-telegram-bot</code> adıyla çıktı. 1.x'te bütün uyarıları sessizce susturan bir içe aktarma hatası vardı; onu <a class="more" href="https://github.com/dagdelenemre" target="_blank" rel="noopener noreferrer">Emre Kadir Dağdelen</a> buldu. 2.0 bu dersle yeniden yazıldı: ağ hatalarını (zaman aşımı, 429, 5xx, kesinti) taklit eden testler ağ, token, nginx ya da root gerektirmeden çalışıyor. 1.x'ten geçişte config, veritabanı ve banlar korunuyor.</p>
+    <section class="part">
+      <h2>1.x → 2.0.</h2>
+      <div class="text">
+        <p>Nöbetçi'nin ilk sürümü <code>soc-ai-telegram-bot</code> adıyla çıktı. 1.x'te bütün uyarıları sessizce susturan bir içe aktarma hatası vardı; onu <a href="https://github.com/dagdelenemre" target="_blank" rel="noopener noreferrer">Emre Kadir Dağdelen</a> buldu. 2.0 bu dersle yeniden yazıldı: ağ hatalarını (zaman aşımı, 429, 5xx, kesinti) taklit eden testler ağ, token, nginx ya da root gerektirmeden çalışıyor. 1.x'ten geçişte config, veritabanı ve banlar korunuyor.</p>
       </div>
     </section>
 
-    <section class="sec case-sec">
-      <h2 class="case-h">sınırlar.</h2>
-      <div class="case-body prose">
+    <section class="part">
+      <h2>sınırlar.</h2>
+      <div class="text">
         <ul>
           <li>fail2ban'in yerine değil, yanında çalışıyor.</li>
           <li>nginx yapılandırmasını düzenlediği için root olarak çalışıyor; config ve veritabanı yalnızca root'a açık.</li>
@@ -110,18 +117,15 @@
           <li>Güvenliğe yardım ediyor, garanti vermiyor: önce test sunucusunda denemek ve web sunucusuna bağlı olmayan bir SSH erişimi tutmak gerekiyor.</li>
         </ul>
       </div>
-      <div class="next">
-        <a href="/#isler">← işler</a>
-        <a class="next-case" href="/projeler/mahzen/">Mahzen nasıl yapıldı →</a>
-      </div>
     </section>
+    <nav class="onward" aria-label="Devamı">
+      <a href="/#isler">← işler</a>
+      <a class="next" href="/projeler/mahzen/">mahzen nasıl yapıldı →</a>
+    </nav>
   </main>
 
   <footer class="foot">
-    <a class="imza" href="/#hakkimda"><img src="/img/hakkimda/kedi-ikon.webp" width="28" height="28" alt="" loading="lazy" /><span>efefdev yaptı · © 2026</span></a>
+    <a class="sign" href="/#hakkimda"><img src="/img/hakkimda/kedi-ikon.webp" width="28" height="28" alt="" loading="lazy" /><span>efefdev yaptı · © 2026</span></a>
   </footer>
-
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-  <script src="/site.js?v=0954f9c0"></script>
 </body>
 </html>

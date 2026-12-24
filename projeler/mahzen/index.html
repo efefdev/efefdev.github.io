@@ -13,61 +13,68 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#e3e5e8" />
   <link rel="canonical" href="https://efef.dev/projeler/mahzen/" />
   <link rel="icon" href="/img/logo/ef-32.png?v=1" sizes="32x32" />
   <link rel="icon" href="/img/logo/ef.svg?v=1" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/img/logo/kedi-180.png?v=1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/site.css?v=de482754" />
-  <link rel="stylesheet" href="/ef-yazi.css?v=2" />
+  <link rel="preload" href="/font/web/efcizgi-medium.woff2" as="font" type="font/woff2" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/home/style.css?v=5df48d2a" />
+  <link rel="stylesheet" href="/home/page.css?v=ba17bfcf" />
+  <script type="module" src="/home/page.js?v=052c6053"></script>
 </head>
-<body class="case-page">
+<body>
   <a class="skip" href="#icerik">İçeriğe geç</a>
+  <canvas id="glass" aria-hidden="true"></canvas>
 
+  <a class="logo" href="/" aria-label="efefdev, ana sayfa"><svg class="mark" viewBox="16 20 214 140" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="19"><path d="M108.5 108A41 41 0 1 0 98 137"/><path d="M27 108H164"/><path d="M140 158V66A24 24 0 0 1 176 45"/></g><path transform="translate(190 24) scale(1.25)" d="M3 13A11 11 0 1 1 21 21L3 41H27" fill="none" stroke="currentColor" stroke-width="8"/></svg></a>
   <nav class="nav" aria-label="Bölümler">
-    <a class="nav-logo" href="/" aria-label="efefdev"><svg class="mark" viewBox="16 20 214 140" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="19"><path d="M108.5 108A41 41 0 1 0 98 137"/><path d="M27 108H164"/><path d="M140 158V66A24 24 0 0 1 176 45"/></g><path transform="translate(190 24) scale(1.25)" d="M3 13A11 11 0 1 1 21 21L3 41H27" fill="none" stroke="#a78bfa" stroke-width="8"/></svg><svg class="yazi" viewBox="17 32 634 127" aria-hidden="true"><defs><clipPath id="yazi-v"><rect x="523" y="57.5" width="160" height="101"/></clipPath><clipPath id="yazi-e"><circle cx="504.5" cy="108" r="50.5"/></clipPath></defs><g fill="none" stroke="currentColor" stroke-width="19"><path d="M27 108H164"/><path d="M108.5 108A41 41 0 1 0 98 137"/><path d="M140 158V66A24 24 0 0 1 176 45"/><path d="M188 108H325"/><path d="M269.5 108A41 41 0 1 0 259 137"/><path d="M301 158V66A24 24 0 0 1 337 45"/><path d="M430.5 108A41 41 0 1 0 348.5 108A41 41 0 1 0 430.5 108"/><path d="M430.5 32.5V158"/><path d="M464 108H555" clip-path="url(#yazi-e)"/><path d="M545.5 108A41 41 0 1 0 535 137"/><path d="M559 40L603 176L647 40" stroke-miterlimit="10" clip-path="url(#yazi-v)"/></g></svg></a>
-    <span class="nav-note" id="note" hidden></span>
     <ul>
       <li><a href="/#hizmetler">hizmetler</a></li>
-      <li><a href="/#isler">işler</a></li>
+      <li><a href="/#isler" aria-current="true">işler</a></li>
       <li><a href="/#hakkimda">hakkımda</a></li>
       <li><a href="/#iletisim">iletişim</a></li>
     </ul>
   </nav>
 
-  <header class="case-hero">
-    <a class="back" href="/#isler">← işler</a>
-    <p class="eyebrow">nasıl yaptım · macOS · <span lang="en">Linux</span> · 2026</p>
-    <h1>Mahzen.</h1>
-    <p class="hook">Sırların, kendi mahzeninde.</p>
-    <div class="case-meta"><a href="https://mahzen.efef.dev" target="_blank" rel="noopener noreferrer">mahzen.efef.dev</a>
+  <header class="hero">
+    <h1 class="word">mahzen</h1>
+    <div class="opening">
+      <div>
+        <p class="eyebrow">nasıl yaptım · macOS · <span lang="en">Linux</span> · 2026</p>
+        <p class="hook">Sırların, kendi mahzeninde.</p>
+      </div>
+      <div class="meta">
+        <a href="https://mahzen.efef.dev" target="_blank" rel="noopener noreferrer">mahzen.efef.dev</a>
         <a href="https://github.com/efefdev/Mahzen" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <span>Lisans: PolyForm Noncommercial (kaynağı açık)</span></div>
+        <span>Lisans: PolyForm Noncommercial (kaynağı açık)</span>
+      </div>
+    </div>
   </header>
 
   <main id="icerik">
-    <section class="sec case-sec">
-      <h2 class="case-h">problem.</h2>
-      <div class="case-body prose">
+    <section class="part">
+      <h2>problem.</h2>
+      <div class="text">
         <p>Dosyalar, notlar ve parolalar genelde farklı yerlere dağılır; bulut kasalar ise hesap ister ve veriyi internete taşır. Hedefim, <strong>bir SSD'ye koyup her bilgisayarda açabileceğim, hiçbir şeyi dışarı göndermeyen tek bir kasaydı.</strong></p>
         <p>Mahzen bu yüzden yerel bir uygulama: uygulama ile kasa yan yana bir SSD'de durabiliyor, aynı kasa her Mac'te ve her Linux bilgisayarda açılıyor. Hesap yok, sunucu yok.</p>
       </div>
     </section>
 
-    <section class="sec case-sec">
-      <h2 class="case-h">yaklaşım.</h2>
-      <div class="case-body prose">
+    <section class="part">
+      <h2>yaklaşım.</h2>
+      <div class="text">
         <p>Şifreleme çekirdeğini (<code>MahzenCore</code>) arayüzden tamamen ayırdım; kasa biçimi, yedekleme ve bütünlük taraması arayüze dokunmadan test edilebiliyor. macOS uygulaması SwiftUI, Linux uygulaması GTK 4 ve libadwaita ile yazıldı; ikisi <strong>aynı kasa biçimini</strong> konuşuyor.</p>
         <p>İki sürümün gerçekten uyuştuğunu bir test kanıtlıyor: <code>LinuxCompatibilityTests</code>, Linux sürümüyle oluşturulmuş bir kasayı macOS çekirdeğiyle açıyor. Toplam 44 test şifrelemeyi, parça doğrulamayı, kurcalama tespitini ve Argon2 referans test vektörlerini kapsıyor.</p>
       </div>
     </section>
 
-    <section class="sec case-sec">
-      <h2 class="case-h">şifreleme.</h2>
-      <div class="case-body">
+    <section class="part">
+      <h2>şifreleme.</h2>
+      <div>
         <table class="spec">
           <tr><th>Veri</th><td><strong>AES-256-GCM</strong> (Apple CryptoKit). Her dosya kendi anahtarıyla, 1 MB'lık parçalar halinde şifrelenir.</td></tr>
           <tr><th>Paroladan anahtar</th><td><strong>Argon2id</strong>: 1 GB bellek, 3 geçiş, 4 iş parçacığı. Apple Silicon'da deneme başına ~0,7 sn; ekran kartıyla toplu tahmini pahalılaştırır.</td></tr>
@@ -77,34 +84,34 @@
       </div>
     </section>
 
-    <section class="sec case-sec">
-      <h2 class="case-h">kararlar.</h2>
-      <div class="case-body">
-        <div class="decisions">
-          <div class="decision rv"><span class="n">01</span><h3>Dosya adları da sır</h3><p>Kasa klasöründe yalnızca rastgele adlı şifreli dosyalar var. Dosya adları, klasörler, etiketler, notlar ve parolalar da şifreli dizinde duruyor.</p></div>
-          <div class="decision rv"><span class="n">02</span><h3>Parçalar yerinden oynamaz</h3><p>Parçaların sırası ve "son parça" bilgisi nonce'a bağlı. Değiştirilen, yer değiştirilen, kesilen ya da sonuna veri eklenen dosya reddediliyor.</p></div>
-          <div class="decision rv"><span class="n">03</span><h3>Video diske yazılmadan oynar</h3><p>Video ve ses, şifre bellekte parça parça çözülerek oynatılıyor; diske şifresiz kopya yazılmıyor.</p></div>
-          <div class="decision rv"><span class="n">04</span><h3>Yanlış parola sınırı</h3><p>İsteğe bağlı: sınır aşılınca ana anahtarı taşıyan <code>vault.json</code> rastgele baytlarla ezilip siliniyor. Veriler doğru parolayla bile bir daha açılmıyor.</p></div>
-        </div>
+    <section class="part">
+      <h2>kararlar.</h2>
+      <div>
+        <ol class="points">
+          <li><h3>Dosya adları da sır</h3><p>Kasa klasöründe yalnızca rastgele adlı şifreli dosyalar var. Dosya adları, klasörler, etiketler, notlar ve parolalar da şifreli dizinde duruyor.</p></li>
+          <li><h3>Parçalar yerinden oynamaz</h3><p>Parçaların sırası ve "son parça" bilgisi nonce'a bağlı. Değiştirilen, yer değiştirilen, kesilen ya da sonuna veri eklenen dosya reddediliyor.</p></li>
+          <li><h3>Video diske yazılmadan oynar</h3><p>Video ve ses, şifre bellekte parça parça çözülerek oynatılıyor; diske şifresiz kopya yazılmıyor.</p></li>
+          <li><h3>Yanlış parola sınırı</h3><p>İsteğe bağlı: sınır aşılınca ana anahtarı taşıyan <code>vault.json</code> rastgele baytlarla ezilip siliniyor. Veriler doğru parolayla bile bir daha açılmıyor.</p></li>
+        </ol>
         <p class="quote">Uygulamada açık anahtarlı şifreleme yok; kuantum bilgisayarların kırabildiği türden bir bileşen bulunmuyor.</p>
       </div>
     </section>
 
-    <section class="sec case-sec">
-      <h2 class="case-h">ekranlar.</h2>
-      <div class="shots">
-        <figure class="rv"><img src="/img/mahzen/kilit.webp" width="1200" height="771" loading="lazy" alt="Mahzen kilit ekranı: saat, kasa adı ve parola alanı"><figcaption>Kilit ekranı</figcaption></figure>
-        <figure class="rv"><img src="/img/mahzen/dosyalar.webp" width="1200" height="771" loading="lazy" alt="Mahzen dosyalar görünümü: klasörler ve görsel küçük resimleri"><figcaption>Dosyalar</figcaption></figure>
-        <figure class="rv"><img src="/img/mahzen/parolalar.webp" width="1200" height="771" loading="lazy" alt="Mahzen parolalar görünümü"><figcaption>Parolalar</figcaption></figure>
-        <figure class="rv"><img src="/img/mahzen/notlar.webp" width="1200" height="771" loading="lazy" alt="Mahzen notlar görünümü"><figcaption>Notlar</figcaption></figure>
-        <figure class="rv"><img src="/img/mahzen/linux-dosyalar.webp" width="1200" height="891" loading="lazy" alt="Mahzen Linux sürümü: dosyalar"><figcaption><span lang="en">Linux</span> (GTK 4): dosyalar</figcaption></figure>
-        <figure class="rv"><img src="/img/mahzen/linux-parolalar.webp" width="1200" height="891" loading="lazy" alt="Mahzen Linux sürümü: parolalar"><figcaption><span lang="en">Linux</span> (GTK 4): parolalar</figcaption></figure>
+    <section class="part">
+      <h2>ekranlar.</h2>
+      <div class="shots wide">
+        <figure><img src="/img/mahzen/kilit.webp" width="1200" height="771" loading="lazy" alt="Mahzen kilit ekranı: saat, kasa adı ve parola alanı"><figcaption>Kilit ekranı</figcaption></figure>
+        <figure><img src="/img/mahzen/dosyalar.webp" width="1200" height="771" loading="lazy" alt="Mahzen dosyalar görünümü: klasörler ve görsel küçük resimleri"><figcaption>Dosyalar</figcaption></figure>
+        <figure><img src="/img/mahzen/parolalar.webp" width="1200" height="771" loading="lazy" alt="Mahzen parolalar görünümü"><figcaption>Parolalar</figcaption></figure>
+        <figure><img src="/img/mahzen/notlar.webp" width="1200" height="771" loading="lazy" alt="Mahzen notlar görünümü"><figcaption>Notlar</figcaption></figure>
+        <figure><img src="/img/mahzen/linux-dosyalar.webp" width="1200" height="891" loading="lazy" alt="Mahzen Linux sürümü: dosyalar"><figcaption><span lang="en">Linux</span> (GTK 4): dosyalar</figcaption></figure>
+        <figure><img src="/img/mahzen/linux-parolalar.webp" width="1200" height="891" loading="lazy" alt="Mahzen Linux sürümü: parolalar"><figcaption><span lang="en">Linux</span> (GTK 4): parolalar</figcaption></figure>
       </div>
     </section>
 
-    <section class="sec case-sec">
-      <h2 class="case-h">sınırlar.</h2>
-      <div class="case-body prose">
+    <section class="part">
+      <h2>sınırlar.</h2>
+      <div class="text">
         <ul>
           <li><strong>Bağımsız güvenlik denetiminden geçmedi.</strong> Yapı taşları (CryptoKit, Argon2 referans uygulaması) denetlenmiş kütüphaneler; onları birleştiren Mahzen kodu denetlenmedi.</li>
           <li>Güvenlik parolanın gücüne bağlı; parola unutulursa veriler kurtarılamaz.</li>
@@ -112,18 +119,15 @@
           <li>Kasa klasörüne yazabilen biri dizini eski bir kopyasıyla değiştirebilir; bu henüz tespit edilmiyor.</li>
         </ul>
       </div>
-      <div class="next">
-        <a href="/#isler">← işler</a>
-        <a class="next-case" href="/projeler/nobetci/">Nöbetçi nasıl yapıldı →</a>
-      </div>
     </section>
+    <nav class="onward" aria-label="Devamı">
+      <a href="/#isler">← işler</a>
+      <a class="next" href="/projeler/nobetci/">nöbetçi nasıl yapıldı →</a>
+    </nav>
   </main>
 
   <footer class="foot">
-    <a class="imza" href="/#hakkimda"><img src="/img/hakkimda/kedi-ikon.webp" width="28" height="28" alt="" loading="lazy" /><span>efefdev yaptı · © 2026</span></a>
+    <a class="sign" href="/#hakkimda"><img src="/img/hakkimda/kedi-ikon.webp" width="28" height="28" alt="" loading="lazy" /><span>efefdev yaptı · © 2026</span></a>
   </footer>
-
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-  <script src="/site.js?v=0954f9c0"></script>
 </body>
 </html>

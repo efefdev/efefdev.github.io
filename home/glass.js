@@ -266,15 +266,25 @@ function edt(g, w, h) {
   for (let y = 0; y < h; y++) { for (let x = 0; x < w; x++) f[x] = g[y * w + x]; edt1d(f, d, v, z, w); for (let x = 0; x < w; x++) g[y * w + x] = Math.sqrt(d[x]); }
 }
 
-function wordField(stacked) {
-  const W = stacked ? 324 : 634, H = stacked ? 280 : 127, unit = 2 / W, pad = 0.14 / unit;
-  const px = (stacked ? 760 : 1180) / (W + pad * 2);
+// any other word, set in the site's own font (which has to be loaded by now)
+function measure(text) {
+  const c = document.createElement("canvas").getContext("2d");
+  c.font = FONT;
+  const m = c.measureText(text);
+  return { left: m.actualBoundingBoxLeft, up: m.actualBoundingBoxAscent, W: m.actualBoundingBoxLeft + m.actualBoundingBoxRight, H: m.actualBoundingBoxAscent + m.actualBoundingBoxDescent };
+}
+const FONT = '600 160px "ef cizgi"';
+
+function wordField(stacked, text) {
+  const own = text && measure(text), W = own ? own.W : stacked ? 324 : 634, H = own ? own.H : stacked ? 280 : 127, unit = 2 / W, pad = 0.14 / unit;
+  const px = (stacked || H / W > 0.4 ? 760 : 1180) / (W + pad * 2);
   const w = Math.round((W + pad * 2) * px), h = Math.round((H + pad * 2) * px);
   const place = (row) => (stacked ? (row ? [-333, 121] : [-15, -32]) : [-17, -32]);
   const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
   const c = cv.getContext("2d", { willReadFrequently: true });
   c.lineWidth = 19;
-  for (const L of LETTERS) {
+  if (own) { c.setTransform(px, 0, 0, px, pad * px, pad * px); c.font = FONT; c.fillText(text, own.left, own.up); }
+  else for (const L of LETTERS) {
     const [ox, oy] = place(L.row);
     c.save();
     c.setTransform(px, 0, 0, px, (pad + ox) * px, (pad + oy) * px);
@@ -289,6 +299,8 @@ function wordField(stacked) {
     inn[i] = a === 0 ? 0 : a === 1 ? 1e20 : Math.max(0, a - 0.5) ** 2;
   }
   edt(out, w, h); edt(inn, w, h);
+  // half the stroke width: known for the wordmark, read off the deepest point for the font
+  const half = own ? inn.reduce((a, b) => Math.max(a, b), 0) / px * 0.86 : 9.5;
   const raw = new Float32Array(w * h), data = new Float32Array(w * h), k = unit / px;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) raw[(h - 1 - y) * w + x] = (out[y * w + x] - inn[y * w + x]) * k;
   // binomial passes round the butt ends enough for clean normals
@@ -299,7 +311,7 @@ function wordField(stacked) {
   }
   const drops = SEEDS.flatMap(([x, y, r], i) => { const [ox, oy] = place(r); return [(x + ox - W / 2) * unit, -(y + oy - H / 2) * unit, (i * 0.37) % 0.6 - 0.25]; });
   const keys = KEYS.map(([a, b, r]) => { const [ox, oy] = place(r); return { x0: (a + ox - W / 2) * unit, x1: (b + ox - W / 2) * unit, y0: -(162 + oy - H / 2) * unit, y1: -(28 + oy - H / 2) * unit }; });
-  return { data, w, h, tex: [(w / px) * unit / 2, (h / px) * unit / 2], half: [1, H / W], stroke: 9.5 * unit, drops, keys };
+  return { data, w, h, tex: [(w / px) * unit / 2, (h / px) * unit / 2], half: [1, H / W], stroke: half * unit, drops, keys };
 }
 
 export function createGlass(canvas) {
@@ -344,8 +356,8 @@ export function createGlass(canvas) {
       return { tex, w, h, n };
     },
     word: null,
-    setWord(stacked) {
-      const f = wordField(stacked);
+    setWord(stacked, text) {
+      const f = wordField(stacked, text);
       gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, f.w, f.h, 0, gl.RED, gl.FLOAT, f.data);
       gl.uniform2fv(u.uTex, f.tex);
