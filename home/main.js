@@ -1,8 +1,8 @@
-import { createGlass } from "./glass.js";
-import { createSound } from "./sound.js";
-import { sun, clock } from "./sun.js";
-import { guess, locate, allowed } from "./place.js";
-import { bend } from "./lens.js";
+import { createGlass } from "./glass.js?v=9ba8ed9b";
+import { createSound } from "./sound.js?v=d8411b55";
+import { sun, clock } from "./sun.js?v=67b07cbb";
+import { guess, locate, allowed } from "./place.js?v=98536f1d";
+import { bend } from "./lens.js?v=bb05f980";
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement;

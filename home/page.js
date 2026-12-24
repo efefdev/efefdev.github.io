@@ -1,8 +1,8 @@
 // Project pages and 404: the page's own name in the homepage's glass, lit by the same sun.
-import { createGlass } from "./glass.js";
-import { sun } from "./sun.js";
-import { guess } from "./place.js";
-import { bend } from "./lens.js";
+import { createGlass } from "./glass.js?v=9ba8ed9b";
+import { sun } from "./sun.js?v=67b07cbb";
+import { guess } from "./place.js?v=98536f1d";
+import { bend } from "./lens.js?v=bb05f980";
 
 const $ = (s) => document.querySelector(s), root = document.documentElement, params = new URLSearchParams(location.search);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches || params.has("still");
