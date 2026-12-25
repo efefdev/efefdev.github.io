@@ -79,6 +79,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .services h3 button { text-align: left; }
 .services p { max-width: 40ch; font-size: clamp(1.05rem, 1.35vw, 1.25rem); }
 .live .services { height: 460svh; }
+/* same height until the script picks a mode, or lazy images in works load too early */
+@media (scripting: enabled) { html:not(.live, .still, .plain) .services { min-height: 460svh; } }
 .live .services .pin { position: sticky; top: 0; height: 100svh; padding: clamp(96px, 14vh, 150px) 0 clamp(40px, 9vh, 90px); display: flex; flex-direction: column; justify-content: space-between; }
 .live .services ol { gap: 0; max-width: 46%; margin: 0; }
 .live .services li { color: var(--dim); transition: color .4s; }

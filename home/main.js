@@ -18,15 +18,24 @@ const kitten = $(".kitten"), mail = $(".mail"), steps = $$(".services li"), proj
 
 /* ---------- glass body ---------- */
 const glass = params.has("nogl") ? null : createGlass(canvas);
+const thumbs = $$(".works li:not([data-post]) img");
+// without moving glass the service names have nothing to turn, so they become plain text
+const plain = () => {
+  steps.forEach((li) => { const b = $("button", li); b?.replaceWith(b.textContent); });
+  thumbs.forEach((im) => { if (im.dataset.src) im.src = im.dataset.src; });
+};
+root.classList.add(!glass ? "plain" : reduce ? "still" : "live");
+if (!glass || reduce) plain();
+// the slab draws the full captures, so these would load unseen
+else thumbs.forEach((im) => { im.dataset.src = im.getAttribute("src"); im.removeAttribute("src"); });
+// the page has just changed height, so a link like /#isler has to land again; reloads keep their own scroll
+const landing = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+if (landing && performance.getEntriesByType("navigation")[0]?.type === "navigate") {
+  const jump = () => landing.scrollIntoView({ behavior: "instant" });
+  jump();
+  if (document.readyState !== "complete") addEventListener("load", jump, { once: true });
+}
 if (glass) {
-  root.classList.add(reduce ? "still" : "live");
-  // the page has just grown, so a link like /#isler has to land again; reloads keep their own scroll
-  const landing = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
-  if (landing && performance.getEntriesByType("navigation")[0]?.type === "navigate") {
-    const jump = () => landing.scrollIntoView({ behavior: "instant" });
-    jump();
-    if (document.readyState !== "complete") addEventListener("load", jump, { once: true });
-  }
   const S = { time: 0, tone: 0, on: true, scale: 1, mix: 0, blob: 0.4, x: 0, y: 0, a: 0, b: 1, yaw: 0, pitch: 0, bound: [1, 1, 1], box: [1, 0.2, 0.2], ptr: [0, 0], ripple: 0, img: 0, sun: [0.85, 0.52, 0.05, 13], front: null, back: null };
   let W = 1, H = 1, view = 1, aspect = 1, q = 1, cap = 1;
 
@@ -315,15 +324,14 @@ if (glass) {
       glass.draw(S);
       if (S.on) tune(ms);
     };
-    canvas.addEventListener("webglcontextlost", () => { lost = true; root.classList.remove("live"); });
+    canvas.addEventListener("webglcontextlost", () => { lost = true; root.classList.replace("live", "plain"); plain(); });
     update(0.016, true, true);
     requestAnimationFrame(frame);
     setTimeout(() => root.classList.add("ready"), 120);
     window.__glass = { S, glass, spin, get tune() { return tune.length; }, get lapse() { return lapse; }, get q() { return q; } };
   }
 
-  steps.forEach((li, i) => $("button", li).addEventListener("click", () => {
-    if (reduce) return;
+  if (!reduce) steps.forEach((li, i) => $("button", li).addEventListener("click", () => {
     scrollTo({ top: services.offsetTop + (services.offsetHeight - innerHeight) * (i + 0.5) / 4, behavior: "smooth" });
   }));
 }
