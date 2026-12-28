@@ -13,7 +13,7 @@ const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const lerp = (a, b, t) => a + (b - a) * t;
 const ease = (t) => t * t * (3 - 2 * t);
 
-const canvas = $("#glass"), services = $(".services"), works = $(".works"), dusk = $(".dusk"), about = $(".about"), contact = $(".contact");
+const canvas = $("#glass"), services = $(".services"), works = $(".works"), about = $(".about"), contact = $(".contact");
 const kitten = $(".kitten"), mail = $(".mail"), steps = $$(".services li"), projects = $$(".works li");
 
 /* ---------- glass body ---------- */
@@ -36,7 +36,7 @@ if (landing && performance.getEntriesByType("navigation")[0]?.type === "navigate
   if (document.readyState !== "complete") addEventListener("load", jump, { once: true });
 }
 if (glass) {
-  const S = { time: 0, tone: 0, on: true, scale: 1, mix: 0, blob: 0.4, x: 0, y: 0, a: 0, b: 1, yaw: 0, pitch: 0, bound: [1, 1, 1], box: [1, 0.2, 0.2], ptr: [0, 0], ripple: 0, img: 0, sun: [0.85, 0.52, 0.05, 13], front: null, back: null };
+  const S = { time: 0, tone: 1, on: true, scale: 1, mix: 0, blob: 0.4, x: 0, y: 0, a: 0, b: 1, yaw: 0, pitch: 0, bound: [1, 1, 1], box: [1, 0.2, 0.2], ptr: [0, 0], ripple: 0, img: 0, sun: [0.85, 0.52, 0.05, 13], front: null, back: null };
   let W = 1, H = 1, view = 1, aspect = 1, q = 1, cap = 1;
 
   const measure = () => {
@@ -139,16 +139,14 @@ if (glass) {
   /* light: real sun over the visitor; pressing the clock runs a whole day past */
   const sky = $(".sky-day"), spot = $(".sky-place"), spotName = $("span", spot), skyTime = $(".sky-time"), skyNote = $(".sky-note");
   const shift = params.has("saat") ? (() => { const [h, m = 0] = params.get("saat").split(":").map(Number), n = new Date(); return ((h * 60 + m) - (n.getHours() * 60 + n.getMinutes())) * 6e4 || 0; })() : 0;
-  let here = guess(), lapse = -1, nextSky = 0, dark = 0, darkGoal = 0, label = "";
-  const updateSky = (dt, first) => {
+  let here = guess(), lapse = -1, nextSky = 0, label = "";
+  const updateSky = (first) => {
     let ms = Date.now() + shift;
     if (lapse >= 0) { const k = (performance.now() - lapse) / 9000; if (k >= 1) lapse = -1; else ms += ease(k) * 864e5; }
-    else if (S.time < nextSky && !first) { dark += clamp(darkGoal - dark, -dt * 1.4, dt * 1.4); return; }
+    else if (S.time < nextSky && !first) return;
     nextSky = S.time + 15;
     const { up, hour } = sun(ms, here.lat, here.lon), lean = -Math.sin(hour) * 0.8, low = 1 - clamp(up / 45);
     S.sun = [Math.sqrt(1 - lean * lean), lean, up > 0 ? 0.035 + low * 0.05 : 0.05, 15 - low * 3.5];
-    darkGoal = up < -0.8 ? 1 : 0;
-    dark = first ? darkGoal : dark + clamp(darkGoal - dark, -dt * 1.4, dt * 1.4);
     const text = clock(ms);
     if (text !== label) { label = text; skyTime.textContent = text; skyNote.textContent = up < -0.8 ? (hour < 0 ? "güneş doğmadı" : "güneş battı") : `güneş ${Math.max(0, Math.round(up))}° yukarıda`; }
   };
@@ -216,14 +214,8 @@ if (glass) {
   };
 
   const update = (dt, snap, first = false) => {
-    updateSky(dt, first); updateSpin(dt); updateWorks(dt);
+    updateSky(first); updateSpin(dt); updateWorks(dt);
     while (tune.length && performance.now() >= tune[0][0]) hit(tune.shift()[1], 1, true);
-    const dr = dusk.getBoundingClientRect(), tone = Math.max(dark, ease(clamp((view - dr.top) / dr.height))), night = tone > 0.5;
-    if (night !== root.classList.contains("night") || first) {
-      root.classList.toggle("night", night); $(".nav").classList.toggle("on-dark", night);
-      $("meta[name=theme-color]").content = night ? "#060708" : "#e3e5e8";
-    }
-    S.tone = tone;
     const t = target();
     if (snap) shape = t;
     else {
@@ -344,8 +336,6 @@ const secs = [services, works, about, contact];
 let cur = -2, tick = false;
 const spy = () => {
   tick = false;
-  const n = nav.getBoundingClientRect(), y = n.top + n.height / 2;
-  if (!root.classList.contains("live")) nav.classList.toggle("on-dark", $(".dark").getBoundingClientRect().top < y);
   let i = -1; secs.forEach((s, k) => { if (s.getBoundingClientRect().top < innerHeight * 0.5) i = k; });
   if (i === cur) return; cur = i;
   links.forEach((a, k) => (k === i ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));

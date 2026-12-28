@@ -7,24 +7,14 @@ import { bend } from "./lens.js?v=bb05f980";
 const $ = (s) => document.querySelector(s), root = document.documentElement, params = new URLSearchParams(location.search);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches || params.has("still");
 const canvas = $("#glass"), nav = $(".nav"), text = $(".word").textContent.trim(), here = guess();
-const S = { time: 2.2, tone: 0, on: true, scale: 1, mix: 0, blob: 0.4, x: 0, y: 0, a: 0, b: 0, yaw: 0.12, pitch: 0.1, bound: [1, 1, 1], box: [1, 0.2, 0.2], ptr: [0, 0], ripple: 0, img: 0, sun: [0.85, 0.52, 0.05, 13] };
+const S = { time: 2.2, tone: 1, on: true, scale: 1, mix: 0, blob: 0.4, x: 0, y: 0, a: 0, b: 0, yaw: 0.12, pitch: 0.1, bound: [1, 1, 1], box: [1, 0.2, 0.2], ptr: [0, 0], ripple: 0, img: 0, sun: [0.85, 0.52, 0.05, 13] };
 
-// the pill also turns dark while dark screenshots pass under it
-const shots = $(".shots");
-const shade = () => {
-  const n = nav.getBoundingClientRect(), y = n.top + n.height / 2, r = shots?.getBoundingClientRect();
-  nav.classList.toggle("on-dark", root.classList.contains("night") || (!!r && r.top < y && r.bottom > y));
-};
-addEventListener("scroll", shade, { passive: true });
 const light = () => {
   const now = new Date();
   // ?saat=HH:MM previews another hour, as on the homepage
   if (params.has("saat")) { const [h, m = 0] = params.get("saat").split(":").map(Number); now.setHours(h, m); }
-  const { up, hour } = sun(+now, here.lat, here.lon), lean = -Math.sin(hour) * 0.8, low = 1 - Math.min(1, Math.max(0, up / 45)), night = up < -0.8;
+  const { up, hour } = sun(+now, here.lat, here.lon), lean = -Math.sin(hour) * 0.8, low = 1 - Math.min(1, Math.max(0, up / 45));
   S.sun = [Math.sqrt(1 - lean * lean), lean, up > 0 ? 0.035 + low * 0.05 : 0.05, 15 - low * 3.5];
-  S.tone = night ? 1 : 0;
-  root.classList.toggle("night", night); shade();
-  $("meta[name=theme-color]").content = night ? "#060708" : "#e3e5e8";
 };
 light();
 setTimeout(() => root.classList.add("ready"), 200);
