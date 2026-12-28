@@ -4,10 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Nöbetçi nasıl yapıldı — efef.dev</title>
-  <meta name="description" content="Nöbetçi: nginx çalışan Linux sunucular için Telegram'dan yönetilen nöbetçi. Kural motoru banlar, yapay zekâ yalnızca inceler — tasarım kararları ve sınırları." />
+  <meta name="description" content="Nöbetçi: nginx çalışan Linux sunucular için Telegram'dan yönetilen nöbetçi. Kural motoru banlar, yapay zekâ yalnızca inceler. Kuralları, tasarım kararları ve sınırları." />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Nöbetçi nasıl yapıldı — efef.dev" />
-  <meta property="og:description" content="Banı asla yapay zekâ tetiklemez. Saldırganın yazdığı loglarla çalışan bir güvenlik aracının tasarım kararları." />
+  <meta property="og:description" content="Banı asla yapay zekâ tetiklemez. Saldırganın da yazabildiği loglarla çalışan bir güvenlik aracının tasarım kararları." />
   <meta property="og:url" content="https://efef.dev/projeler/nobetci/" />
   <meta property="og:image" content="https://efef.dev/img/og-efefdev-nobetci.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" href="/font/web/efcizgi-medium.woff2" as="font" type="font/woff2" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/home/style.css?v=5c3edaee" />
+  <link rel="stylesheet" href="/home/style.css?v=db8a88bc" />
   <link rel="stylesheet" href="/home/page.css?v=94b8e50a" />
   <script type="module" src="/home/page.js?v=9078c8c6"></script>
 </head>
@@ -50,7 +50,7 @@
       <div class="meta">
         <a href="https://nobetci.efef.dev" target="_blank" rel="noopener noreferrer">nobetci.efef.dev</a>
         <a href="https://github.com/efefdev/nobetci" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <span>Lisans: MIT</span>
+        <span>Sürüm 2.0.4 · Lisans: MIT</span>
       </div>
     </div>
   </header>
@@ -61,15 +61,29 @@
       <div class="text">
         <p>İnternete açık her sunucu sürekli taranıyor: <code>/.env</code>, <code>/.git/config</code>, SQL injection, webshell aramaları. fail2ban SSH tarafında iyi iş çıkarıyor; ama web saldırılarını yakalamak ve <strong>"son bir saatte ne oldu?"</strong> sorusuna cevap vermek için başka bir şeye ihtiyaç var.</p>
         <p>Yapay zekâ bu işe cazip görünüyor; ama loglarda bir tuzak var:</p>
-        <p class="quote">Loglar saldırganın yazdığı metindir. Yapay zekâya ban yetkisi vermek, o yetkiyi saldırgana vermek demektir.</p>
+        <p class="quote">Logların bir kısmını saldırgan yazar. Yapay zekâya ban yetkisi vermek, o yetkiyi saldırgana vermek demektir.</p>
       </div>
     </section>
 
     <section class="part">
       <h2>nasıl çalışıyor.</h2>
       <div class="text">
-        <p>Nöbetçi üç dakikada bir nginx, SSH ve güvenlik duvarı loglarını okuyor. <strong>Kural motoru</strong> SSH kaba kuvvet denemelerini, SQL injection'ı, webshell aramalarını, dizin geçişini, saldırı araçlarını ve tuzak URL'lere gelen istekleri yakalıyor; IP'yi nginx'te, istenirse Cloudflare'in kenarında da banlıyor.</p>
-        <p><strong>Yapay zekâ katmanı</strong> aynı loglara kuralların kaçırdıkları için bakıyor ve bota yazılan düz sorulara sunucunun salt okunur bir anlık görüntüsünden cevap veriyor. Uyarılar Telegram'a geliyor; banlar butonla onaylanıyor ya da geri alınıyor.</p>
+        <p>Nöbetçi üç dakikada bir nginx, SSH ve güvenlik duvarı loglarında son çalışmadan beri yazılanları okuyor. <strong>Kural motoru</strong> her IP'yi ayrı değerlendiriyor. Kesin saldırıları nginx'te, istenirse Cloudflare'in kenarında da kendisi banlıyor; yanlış alarm olabilecekleri önce Telegram'dan soruyor.</p>
+        <p><strong>Yapay zekâ katmanı</strong> aynı loglara kuralların kaçırdıkları için bakıyor ve bota yazılan düz sorulara sunucunun salt okunur bir anlık görüntüsünden cevap veriyor. İsteğe bağlı: Groq, yerel bir Ollama modeli ya da OpenAI uyumlu bir uç nokta seçilebiliyor. Hiçbiri seçilmezse Nöbetçi yalnızca kurallarla çalışıyor.</p>
+      </div>
+    </section>
+
+    <section class="part">
+      <h2>kurallar.</h2>
+      <div>
+        <table class="spec">
+          <tr><th>SSH</th><td>5 hatalı parola: <strong>7 gün ban</strong>. 3 geçersiz kullanıcı adı: <strong>1 gün ban</strong>.</td></tr>
+          <tr><th>Web saldırıları</th><td>Tek istek yetiyor. SQL injection ve dizin geçişi: <strong>7 gün ban</strong>. Webshell araması: <strong>90 gün ban</strong>.</td></tr>
+          <tr><th>Tuzak URL</th><td>Gerçek bir ziyaretçinin istemeyeceği yollara (<code>/.env</code>, <code>/.git/config</code>…) tek istek: <strong>30 gün ban</strong>.</td></tr>
+          <tr><th>Saldırı aracı</th><td><code>sqlmap</code>, <code>nikto</code> gibi bir araç adıyla gelen tek istek: <strong>1 gün ban</strong>. Kural yalnızca aracın kendini tanıttığı ada baktığı için süre kısa.</td></tr>
+          <tr><th>Önce sorulanlar</th><td>XSS denemesi, 3 hassas dosya isteği ya da bir analizde 300 istek: <strong>Onayla / Reddet</strong> butonlarıyla geliyor.</td></tr>
+          <tr><th>Port taraması</th><td>50 engellenen paket: yalnızca kayda geçiyor, ban yok.</td></tr>
+        </table>
       </div>
     </section>
 
@@ -77,12 +91,12 @@
       <h2>kararlar.</h2>
       <div>
         <ol class="points">
-          <li><h3>Kurallar karar verir, yapay zekâ yorumlar</h3><p>Her tespit kaynak IP'sini biliyor; banlar hiçbir zaman yapay zekâya bağlı değil. Model ne yazarsa yazsın kimseyi banlayamıyor.</p></li>
-          <li><h3>Loglar çitlenir ve maskelenir</h3><p>Loglar "güvenilmeyen veri" olarak işaretlenip çitleniyor. IP, e-posta, parola ve token'lar dışarı gönderilmeden maskeleniyor; yerel Ollama seçilirse hiçbir şey sunucudan çıkmıyor.</p></li>
-          <li><h3>Butonlar komut taşımaz</h3><p>Telegram butonları yalnızca sabit bir eylem taşıyor (bir IP'yi belli bir süre banla). Hiçbir buton kabuk komutu çalıştıramıyor; bot yalnızca sahibinin sohbetine cevap veriyor.</p></li>
-          <li><h3>Tuzak URL'ler</h3><p>Gerçek bir ziyaretçinin asla istemeyeceği yollar (<code>/.env</code>, <code>/.git/config</code>…) anında ban. Düşük güvenli tespitler ise <em>Onayla / Reddet</em> butonlarıyla geliyor.</p></li>
-          <li><h3>Güvenli güncelleme</h3><p><code>/update</code> yalnızca etiketli sürümler arasında geçiyor, önce değişiklikleri gösteriyor, onay istiyor ve geri alınabiliyor. <code>main</code> dalı hiçbir zaman doğrudan kurulmuyor.</p></li>
-          <li><h3>Kesintiye dayanıklı</h3><p>Telegram, yapay zekâ ve Cloudflare çağrıları <a href="https://github.com/dagdelenemre/nopanic" target="_blank" rel="noopener noreferrer">nopanic</a> üzerinden: geri çekilmeli yeniden deneme, <code>Retry-After</code>'a uyma ve devre kesici. Tek bağımlılık, hash ile sabitlenmiş.</p></li>
+          <li><h3>Kurallar karar verir, yapay zekâ yorumlar</h3><p>Model ne yazarsa yazsın kimseyi banlayamıyor, ban da öneremiyor. Uyarıları "doğrulanmamış yorum" etiketiyle geliyor; komut ya da bağlantı içeren satırları gösterilmiyor.</p></li>
+          <li><h3>Loglar maskelenir ve ayrı tutulur</h3><p>IP'lerin son kısmı, e-postalar, parolalar, çerezler ve token'lar modele gitmeden maskeleniyor. Loglar "güvenilmeyen veri" olarak ayrı bir bölümde duruyor. Uzak modele yalnızca HTTPS ile gidiliyor; sunucudaki Ollama seçilirse yapay zekâ için hiçbir log dışarı çıkmıyor.</p></li>
+          <li><h3>Butonlar komut taşımaz</h3><p>Telegram'dan yalnızca belirli eylemler yapılabiliyor: banlamak, ban kaldırmak, güncellemek, geri dönmek. Hiçbir buton ya da mesaj kabuk komutu çalıştıramıyor.</p></li>
+          <li><h3>Yalnızca sahibine cevap verir</h3><p>Bot tek bir sohbeti dinliyor, yabancılara cevap vermiyor. Grupta sunucuyu değiştiren komut ve butonları yalnızca <code>TELEGRAM_ADMIN_IDS</code> listesindeki kişiler kullanabiliyor.</p></li>
+          <li><h3>Güncelleme onaya bağlı</h3><p><code>/update</code> yalnızca etiketli sürümler arasında geçiyor ve önce değişiklikleri gösteriyor. Onay, o an görülen commit'e bağlı: etiket sonradan başka yere taşınırsa hiçbir şey kurulmuyor. Kurulum başarısız olursa eski sürüme dönülüyor.</p></li>
+          <li><h3>Kesintiye dayanıklı</h3><p>Telegram, yapay zekâ ve Cloudflare çağrıları <a href="https://github.com/dagdelenemre/nopanic" target="_blank" rel="noopener noreferrer">nopanic</a> üzerinden gidiyor: aralıklı yeniden deneme, <code>Retry-After</code>'a uyma ve devre kesici. Tek bağımlılık bu, sürümü hash ile sabit. Telegram'a ulaşmayan uyarı sıraya alınıp sonraki analizde yeniden deneniyor.</p></li>
         </ol>
       </div>
     </section>
@@ -91,19 +105,22 @@
       <h2>telegram.</h2>
       <div>
         <table class="spec">
-          <tr><th><code>/status</code></th><td>Disk, bellek, yük, servisler ve nginx ban dosyasının dahil edilip edilmediği</td></tr>
+          <tr><th><code>/status</code></th><td>Disk, bellek, yük, servisler ve ban listesinin nginx'e dahil edilip edilmediği</td></tr>
           <tr><th><code>/banlist</code></th><td>Aktif banlar, kalan süre ve IP başına <em>Kaldır</em> butonu</td></tr>
-          <tr><th><code>/ban &lt;ip&gt; [süre]</code></th><td>Esnek süreler: <code>30dk</code>, <code>6s</code>, <code>7g</code>, <code>2hf</code>, <code>kalici</code></td></tr>
-          <tr><th><code>/audit</code></th><td>Salt okunur sertleştirme denetimi: SSH, UFW, açık portlar, sertifika süresi, bekleyen güncellemeler; her bulgu çözümüyle</td></tr>
+          <tr><th><code>/ban &lt;ip&gt; [süre]</code></th><td>Süre yazılmazsa 7 gün. Esnek süreler: <code>30dk</code>, <code>6s</code>, <code>7g</code>, <code>2hf</code>, <code>kalici</code></td></tr>
+          <tr><th><code>/audit</code></th><td>Salt okunur sertleştirme denetimi: SSH, UFW, açık portlar, sertifika süresi, bekleyen güncellemeler, nginx ayarları, config izinleri; her eksik çözümüyle</td></tr>
           <tr><th>Düz mesaj</th><td><em>"Son bir saatte ne oldu?"</em>, <em>"Bu IP'yi neden banladın?"</em></td></tr>
+          <tr><th>Kendiliğinden</th><td>Otomatik banlarda <em>Geri al</em> butonu, süresi dolan banın kalkması ve her gün 23.55'te günlük rapor. Mesajlar Türkçe ya da İngilizce.</td></tr>
         </table>
       </div>
     </section>
 
     <section class="part">
-      <h2>1.x → 2.0.</h2>
+      <h2>1.x → 2.0.4.</h2>
       <div class="text">
-        <p>Nöbetçi'nin ilk sürümü <code>soc-ai-telegram-bot</code> adıyla çıktı. 1.x'te bütün uyarıları sessizce susturan bir içe aktarma hatası vardı; onu <a href="https://github.com/dagdelenemre" target="_blank" rel="noopener noreferrer">Emre Kadir Dağdelen</a> buldu. 2.0 bu dersle yeniden yazıldı: ağ hatalarını (zaman aşımı, 429, 5xx, kesinti) taklit eden testler ağ, token, nginx ya da root gerektirmeden çalışıyor. 1.x'ten geçişte config, veritabanı ve banlar korunuyor.</p>
+        <p>Nöbetçi'nin ilk sürümü <code>soc-ai-telegram-bot</code> adıyla çıktı. 1.x'te bütün uyarıları sessizce susturan bir içe aktarma hatası vardı; onu <a href="https://github.com/dagdelenemre" target="_blank" rel="noopener noreferrer">Emre Kadir Dağdelen</a> buldu. Ekim 2026'daki 2.0'da proje baştan düzenlendi, dayanıklılık katmanı da Emre'nin tasarımıyla geldi. 1.x'ten geçişte config, veritabanı ve banlar korunuyor.</p>
+        <p>2.0.3 loglar üzerinden yapay zekâyı kandırma denemelerine (prompt injection) karşı sertleştirildi. Aralık 2026'daki <strong>2.0.4</strong> ise bir güvenlik incelemesinin bulgularını kapattı: maskeleme genişledi, gruplarda yetki yöneticilerle sınırlandı, güncelleme onayı commit'e bağlandı ve servisler systemd kum havuzuna alındı.</p>
+        <p>Testler ağ, token, nginx ya da root gerektirmeden çalışıyor; zaman aşımı, 429, 5xx ve kesinti gibi ağ hataları taklit ediliyor.</p>
       </div>
     </section>
 
@@ -112,8 +129,9 @@
       <div class="text">
         <ul>
           <li>fail2ban'in yerine değil, yanında çalışıyor.</li>
-          <li>nginx yapılandırmasını düzenlediği için root olarak çalışıyor; config ve veritabanı yalnızca root'a açık.</li>
-          <li>Grup sohbetinde her üye butonlara basabiliyor.</li>
+          <li>Ban listesi nginx'teki her <code>server</code> bloğuna elle eklenmeli. O satır yoksa banlar yazılıyor ama işe yaramıyor; Nöbetçi bu durumda uyarıyor.</li>
+          <li>Site Cloudflare arkasındaysa nginx'in gerçek ziyaretçi IP'sini görecek şekilde ayarlanması gerekiyor; yoksa web kuralları işlemiyor.</li>
+          <li>nginx yapılandırmasını düzenlediği için root olarak, systemd kum havuzunda çalışıyor; config ve veritabanı yalnızca root'a açık.</li>
           <li>Güvenliğe yardım ediyor, garanti vermiyor: önce test sunucusunda denemek ve web sunucusuna bağlı olmayan bir SSH erişimi tutmak gerekiyor.</li>
         </ul>
       </div>
