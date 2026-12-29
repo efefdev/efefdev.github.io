@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>efefdev — web site, sosyal medya, fotoğraf &amp; video</title>
-  <meta name="description" content="Efe Altıntaş — web site, sosyal medya, fotoğraf ve video. Samsun." />
+  <meta name="description" content="Samsun'dan Efe Altıntaş: web sitesi tasarımı, sosyal medya yönetimi, fotoğraf ve video. İşler, nasıl yapıldıkları ve iletişim." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="efefdev — web site, sosyal medya, fotoğraf &amp; video" />
   <meta property="og:description" content="Web site, sosyal medya, fotoğraf &amp; video. Bir projen mi var? hi@efef.dev" />
@@ -23,8 +23,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/home/style.css?v=db8a88bc" />
-  <script type="module" src="/home/main.js?v=73b9c5fc"></script>
+  <link rel="stylesheet" href="/home/style.css?v=fa29c11a" />
+  <script type="module" src="/home/main.js?v=b47c5abf"></script>
 </head>
 <body>
   <a class="skip" href="#hizmetler">İçeriğe geç</a>
@@ -44,7 +44,7 @@
   <header class="hero" id="top">
     <h1 class="word"><span class="sr">efefdev</span><svg class="word-svg" viewBox="17 32 634 127" aria-hidden="true"><defs><clipPath id="word-v"><rect x="523" y="57.5" width="160" height="101"/></clipPath><clipPath id="word-e"><circle cx="504.5" cy="108" r="50.5"/></clipPath></defs><g fill="none" stroke="currentColor" stroke-width="19"><path d="M27 108H164"/><path d="M108.5 108A41 41 0 1 0 98 137"/><path d="M140 158V66A24 24 0 0 1 176 45"/><path d="M188 108H325"/><path d="M269.5 108A41 41 0 1 0 259 137"/><path d="M301 158V66A24 24 0 0 1 337 45"/><path d="M430.5 108A41 41 0 1 0 348.5 108A41 41 0 1 0 430.5 108"/><path d="M430.5 32.5V158"/><path d="M464 108H555" clip-path="url(#word-e)"/><path d="M545.5 108A41 41 0 1 0 535 137"/><path d="M559 40L603 176L647 40" stroke-miterlimit="10" clip-path="url(#word-v)"/></g></svg></h1>
     <p class="hero-sub">web site, sosyal medya,<br />fotoğraf &amp; video.</p>
-    <a class="hero-url" href="#iletisim">efef.dev</a>
+    <a class="hero-url" href="#iletisim">bana yaz</a>
     <div class="sky">
       <button class="sky-place" type="button" title="konumumu kullan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s7-6.3 7-11.7a7 7 0 1 0-14 0c0 5.4 7 11.7 7 11.7z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="9.8" r="2.3" fill="currentColor"/></svg><span></span></button>
       <button class="sky-day" type="button" title="bir günü hızlıca geçir"><span class="sky-time"></span><span class="sky-note"></span></button>
@@ -80,7 +80,7 @@
       <div class="pin">
         <h2 class="title">işler.</h2>
         <ol>
-          <li data-tall="/img/v4/isler/tam/unihm.webp">
+          <li data-tall="/img/v4/isler/tam/unihm.webp" data-phone="/img/v4/isler/tam/unihm-telefon.webp?v=e5180037">
             <a class="pane" href="https://unihm.org" target="_blank" rel="noopener"><img src="/img/v4/isler/unihm.webp" width="1200" height="750" alt="unihm.org ana sayfası" loading="lazy" /></a>
             <div class="cap"><h3>unihm.org</h3><p>taraftar grubu · tasarım &amp; geliştirme · 2026</p></div>
           </li>
@@ -151,7 +151,8 @@
       </section>
 
       <footer class="foot">
-        <span>© 2026 efef.dev</span>
+        <span>© <span id="yil">2026</span> efef.dev</span>
+        <script>document.getElementById("yil").textContent = new Date().getFullYear();</script>
       </footer>
     </div>
   </main>

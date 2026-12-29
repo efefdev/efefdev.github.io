@@ -167,6 +167,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .live .services p { font-size: 1.02rem; }
   .live .cap { flex-direction: column; bottom: 96px; }
   .live .cap p { text-align: left; font-size: 1rem; }
+  .live .works { height: 500svh; }
   .live .works .title { top: 84px; }
   .about-body { grid-template-columns: 1fr; gap: 84px; margin-top: 90px; }
   .kitten { width: 50vw; }

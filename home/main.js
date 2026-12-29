@@ -65,7 +65,7 @@ if (glass) {
     for (const s of sheets) {
       try {
         let imgs = $$("img", s.li);
-        if (!s.post) { const im = new Image(); im.src = s.li.dataset.tall; imgs = [im]; } else imgs.forEach((im) => { im.loading = "eager"; });
+        if (!s.post) { const im = new Image(); im.src = (W <= 760 && s.li.dataset.phone) || s.li.dataset.tall; imgs = [im]; } else imgs.forEach((im) => { im.loading = "eager"; });
         s.t = await glass.image(imgs, s.li.dataset.cut?.split(" ").map(Number));
       } catch { /* the slab stays clear, caption and link still work */ }
     }
